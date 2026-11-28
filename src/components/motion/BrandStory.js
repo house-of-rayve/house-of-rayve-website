@@ -77,7 +77,8 @@ export default function BrandStory() {
     <section ref={root} className="relative bg-olive-950 text-sand">
       <div className="lg:grid lg:grid-cols-2">
         {/* Pinned side: photo for the current chapter, chapter counter and the bull mark */}
-        <div className="sticky top-16 z-20 h-[45svh] overflow-hidden lg:top-0 lg:h-svh">
+        {/* phones get each chapter's photo inline above its text instead (see below) */}
+        <div className="sticky top-0 z-20 hidden h-svh overflow-hidden lg:block">
           {CHAPTERS.map((c, i) => (
             <Image
               key={c.image}
@@ -109,7 +110,12 @@ export default function BrandStory() {
         {/* Scrolling side: the chapters */}
         <div className="relative z-0 bg-olive-950">
           {CHAPTERS.map((c, i) => (
-            <article key={c.title} className="bs-chapter flex min-h-[80svh] flex-col justify-center px-5 py-20 sm:px-8 md:px-16 lg:min-h-svh lg:px-20 xl:px-24">
+            <article key={c.title} className="bs-chapter flex flex-col justify-center pb-16 lg:min-h-svh lg:py-20">
+              <div className="relative -mb-10 aspect-[4/5] overflow-hidden sm:aspect-[16/10] lg:hidden">
+                <Image src={c.image} alt="" fill sizes="100vw" className="object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-t from-olive-950 via-olive-950/20 to-transparent" />
+              </div>
+              <div className="relative px-5 sm:px-8 md:px-16 lg:px-20 xl:px-24">
               <p className="bs-line font-display text-[11px] uppercase tracking-[0.3em] text-olive-400">
                 0{i + 1} · {c.title}
               </p>
@@ -121,6 +127,7 @@ export default function BrandStory() {
                   {t}
                 </p>
               ))}
+              </div>
             </article>
           ))}
         </div>
