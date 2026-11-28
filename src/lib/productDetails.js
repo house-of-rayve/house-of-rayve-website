@@ -40,7 +40,7 @@ export const PRODUCT_DETAILS = {
   },
   bravo: {
     specs: [
-      ["Frame material", "PC + CP"],
+      ["Frame material", "Acetate"],
       ["Frame shape", "Geometric (full rim)"],
       ["Lens material", "Polycarbonate (PC)"],
       ["Lens type", "UV400 protection"],

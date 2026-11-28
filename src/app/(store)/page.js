@@ -53,7 +53,7 @@ function chapter(p) {
 
 const CRAFT = [
   { value: "UV400", title: "Full protection", text: "Every sunglass lens blocks 100% of UVA and UVB rays." },
-  { value: "3 builds", title: "Metal, sculpted, rimless", text: "A gold-tone metal octagon, a faceted PC + CP frame and a light rimless rectangle: one build per character." },
+  { value: "3 builds", title: "Metal, sculpted, rimless", text: "A gold-tone metal octagon, a faceted acetate frame and a light rimless rectangle: one build per character." },
   { value: "Horns", title: "Signature hinges", text: "RAYVE signature hinges, with the horns marked on every pair." },
   { value: "1 year", title: "Warranty", text: "Covered against manufacturing defects in the frame and hinges." },
 ];
