@@ -21,6 +21,7 @@ const NAV = [
   { href: "/shop?category=Sunglasses", label: "Sunglasses" },
   ...(TRY_ON_ENABLED ? [{ href: "/try-on", label: "Try on", wide: true }] : []), // only on wide screens; it is always in the menu
   { href: "/about", label: "The brand" },
+  { href: "/journal", label: "Journal" },
 ];
 
 const POPULAR = ["Oval", "Tortoise", "Gold", "Round", "Black"];

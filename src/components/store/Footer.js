@@ -18,6 +18,7 @@ const COLUMNS = [
     title: "Rayve",
     links: [
       ["The brand", "/about"],
+      ["Journal", "/journal"],
       ["My account", "/account"],
       ...(WISHLIST_ENABLED ? [["Wishlist", "/wishlist"]] : []),
       ["Order history", "/account/orders"],
