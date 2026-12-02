@@ -2,7 +2,11 @@ import Link from "next/link";
 import { listProducts } from "@/lib/products";
 import ShopExplorer from "@/components/store/ShopExplorer";
 
-export const metadata = { title: "Shop" };
+export const metadata = {
+  title: "Shop sunglasses",
+  description: "All RAYVE sunglasses in one place: the Fiero rimless, Bravo acetate and Nobel metal frames, each with UV400 lenses. Cash on delivery across India.",
+  alternates: { canonical: "/shop" },
+};
 
 const BANNERS = {
   Sunglasses: { text: "Distinctive silhouettes with 100% UV400 lenses, made for ordinary days." },

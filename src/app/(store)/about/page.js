@@ -2,7 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import BrandStory from "@/components/motion/BrandStory";
 
-export const metadata = { title: "The brand" };
+export const metadata = {
+  title: "The brand",
+  description: "RAYVE takes familiar eyewear forms and shifts them through proportion, detail and attitude. The bull is our symbol: not aggression, control. Premium, in the everyday.",
+  alternates: { canonical: "/about" },
+};
 
 export default function AboutPage() {
   return (

@@ -4,22 +4,46 @@ import { ToastProvider } from "@/components/ui/Toast";
 import { WishlistProvider } from "@/components/wishlist/WishlistProvider";
 import "./globals.css";
 import { siteUrl } from "@/lib/site";
+import { BUSINESS } from "@/lib/business";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 const michroma = Michroma({ variable: "--font-michroma", subsets: ["latin"], weight: "400" });
 
+const DESCRIPTION =
+  "RAYVE is a premium sunglasses brand from New Delhi. Shop Fiero, Bravo and Nobel: metal, acetate and rimless frames with UV400 lenses, delivered across India with cash on delivery.";
+
+// Who we are, for search engines and AI assistants (Google's knowledge panel, ChatGPT, Claude…)
+const ORG_LD = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "RAYVE",
+  legalName: BUSINESS.name,
+  url: siteUrl,
+  logo: `${siteUrl}/brand/favicon.png`,
+  slogan: "Own the energy",
+  description: DESCRIPTION,
+  email: BUSINESS.email,
+  telephone: BUSINESS.phone,
+  address: { "@type": "PostalAddress", streetAddress: "First Floor, B-156, B Block, Nirman Vihar", addressLocality: "New Delhi", postalCode: "110092", addressRegion: "Delhi", addressCountry: "IN" },
+  sameAs: ["https://www.instagram.com/houseofrayve/"],
+};
+
 export const metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: "RAYVE — Own the Energy", template: "%s · RAYVE" },
-  description: "Premium eyewear for the everyday. Distinctive silhouettes, refined details and an elevated finish.",
-  icons: { icon: "/brand/favicon.png" },
+  title: { default: "RAYVE — Premium Sunglasses in India | Own the Energy", template: "%s · RAYVE" },
+  description: DESCRIPTION,
+  applicationName: "RAYVE",
+  icons: {
+    icon: [{ url: "/favicon.ico", sizes: "any" }, { url: "/brand/favicon.png", type: "image/png", sizes: "128x128" }],
+    apple: "/apple-touch-icon.png",
+  },
   // Default share preview (WhatsApp, Instagram, X…); product pages use their own photo
   openGraph: {
     type: "website",
     siteName: "RAYVE",
-    title: "RAYVE — Own the Energy",
-    description: "Premium eyewear for the everyday. Distinctive silhouettes, refined details and an elevated finish.",
-    images: [{ url: "/images/campaign-matador.jpg", alt: "RAYVE" }],
+    title: "RAYVE — Premium Sunglasses | Own the Energy",
+    description: DESCRIPTION,
+    images: [{ url: "/images/og-rayve.jpg", width: 1200, height: 630, alt: "RAYVE Nobel, Bravo and Fiero sunglasses" }],
     locale: "en_IN",
   },
   twitter: { card: "summary_large_image" },
@@ -29,6 +53,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${inter.variable} ${michroma.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_LD) }} />
         <ToastProvider>
           <WishlistProvider>
             <CartProvider>{children}</CartProvider>

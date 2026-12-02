@@ -28,9 +28,14 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const product = await getProductBySlug(slug);
   if (!product) return { title: "Product" };
-  const description = product.tagline ?? product.description;
+  // e.g. "Bravo by RAYVE: Bold in form. Distinctive by design. Acetate frame, UV400 lenses. ₹2,499 with cash on delivery across India."
+  const description = [
+    `${product.name} by RAYVE${product.tagline ? `: ${product.tagline}` : "."}`,
+    product.material ? `${product.material} frame, UV400 lenses.` : "UV400 lenses.",
+    `₹${product.price.toLocaleString("en-IN")} with cash on delivery across India.`,
+  ].join(" ");
   return {
-    title: product.name,
+    title: `${product.name} ${product.category === "Optical" ? "eyeglasses" : "sunglasses"}`,
     description,
     alternates: { canonical: `/product/${product.slug}` },
     openGraph: { title: `${product.name} · RAYVE`, description, images: product.images.slice(0, 1).map((url) => ({ url, alt: product.name })) },

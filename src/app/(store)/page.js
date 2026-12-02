@@ -22,6 +22,7 @@ import { PRODUCT_DETAILS } from "@/lib/productDetails";
 import ProductCard from "@/components/store/ProductCard";
 
 export const dynamic = "force-dynamic";
+export const metadata = { alternates: { canonical: "/" } };
 
 // The launch frames, in the order they stand in the arena
 const LAUNCH = ["fiero", "bravo", "nobel"];
