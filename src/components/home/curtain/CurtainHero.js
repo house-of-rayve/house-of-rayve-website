@@ -33,13 +33,9 @@ export default function CurtainHero({ className = "" }) {
 
     const params = new URLSearchParams(window.location.search);
     const q = params.get("curtain"); // QA: ?curtain=0.5 freezes the curtain; add &poster to keep the frame so it can be saved as the poster
-    const fontFamily = getComputedStyle(document.body).fontFamily || "sans-serif";
     import("./curtainEngine").then(({ mountCurtain }) => {
       if (cancelled) return;
       mountCurtain(hero, {
-        markSrc: "/images/curtain/rayve-mark.png",
-        wordSrc: "/images/curtain/rayve-wordmark.png",
-        fontFamily,
         freeze: q !== null ? parseFloat(q) : null,
         keepFrame: params.has("poster"),
       }).then((d) => {
@@ -157,10 +153,17 @@ export default function CurtainHero({ className = "" }) {
         </div>
       </div>
 
+      {/* the crest sits over the closed curtain and lifts away as it starts to part */}
+      <div className="rv-crest" aria-hidden="true">
+        <span className="rv-crest-mark" />
+        <span className="rv-crest-word" />
+        <span className="rv-crest-tag">Own the energy</span>
+      </div>
+
       {/* closed-curtain poster: shows instantly, the live 3D curtain takes over as soon as it's ready */}
       <picture className="rv-cover">
-        <source media="(max-aspect-ratio: 3/4)" srcSet="/images/curtain/poster-tall.webp" />
-        <img src="/images/curtain/poster-wide.webp" alt="" fetchPriority="high" decoding="async" />
+        <source media="(max-aspect-ratio: 3/4)" srcSet="/images/curtain/poster-tall-v2.webp" />
+        <img src="/images/curtain/poster-wide-v2.webp" alt="" fetchPriority="high" decoding="async" />
       </picture>
       <canvas className="rv-gl" data-curtain-gl aria-hidden="true" />
       <button className="rv-replay" type="button" data-curtain-replay>Replay</button>

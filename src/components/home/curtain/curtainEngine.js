@@ -1,15 +1,18 @@
-// Olive velvet stage curtains (three.js) for the home hero. Two pleated panels part in one smooth,
-// eased motion and uncover the arena photo behind them. The RAYVE crest is printed across the
-// meeting edge, so it splits 50/50 as they open and stays on the folds once drawn aside.
+// Rust velvet stage curtains (three.js) for the home hero. Two pleated panels part in one smooth, eased motion
+// and uncover the arena photo behind them. The RAYVE crest is an HTML layer over the closed curtain (see
+// CurtainHero) that lifts away as they start to move, so the velvet itself is plain.
 // mountCurtain(hero, opts) starts it and returns a dispose() function.
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 // Deep rust velvet (the site's rust 800/900) with a warm gold sheen on the folds, like the brand's gold accent
 const PALETTE = { base: "#3a160a", light: [150, 58, 22], dark: [10, 4, 2], sheen: [0.38, 0.22, 0.12], spot: 0xf4ead2, exposure: 0.56, foot: 0xf6e3c0 };
-const GOLD = ["#f6e7b8", "#d9b96a", "#a8843a", "#e9d08e"]; // crest foil, light to dark and back
 const PANEL = { half: 0.55, width: 0.552, height: 1.1 }; // × view.w / view.w / view.h
-const COLS = 360, ROWS = 90, PLEATS = 12;
+// Pleats per panel follow the screen's shape (12 on a wide screen, 5 on a phone held upright), so the folds keep
+// the same proportions everywhere instead of crowding into thin stripes on a narrow screen. The mesh density follows
+// the pleat count, which also keeps phones light enough to animate smoothly.
+const pleatsFor = (aspect) => (aspect >= 1.4 ? 12 : Math.round(Math.max(5, Math.min(12, aspect * 7)))); // every laptop/desktop: 12, like the poster
+const isPortrait = (aspect) => aspect < 0.75;
 const OPEN_MS = 2600, CLOSE_MS = 2400;
 
 // seeded random: the velvet comes out identical on every load (and identical to the poster image)
@@ -20,32 +23,7 @@ const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 const clamp01 = (x) => Math.max(0, Math.min(1, x));
 const smooth = (e0, e1, x) => { const q = clamp01((x - e0) / (e1 - e0)); return q * q * (3 - 2 * q); };
 
-// onload rather than decode(): decode() can stall in background tabs and reject on some browsers
-function loadImg(src) {
-  return new Promise((resolve, reject) => {
-    const i = new Image();
-    i.onload = () => resolve(i);
-    i.onerror = reject;
-    i.src = src;
-  });
-}
-function tint(img, color) {
-  const c = document.createElement("canvas");
-  c.width = img.naturalWidth; c.height = img.naturalHeight;
-  const g = c.getContext("2d");
-  g.drawImage(img, 0, 0);
-  g.globalCompositeOperation = "source-in";
-  if (Array.isArray(color)) {
-    // gold foil: a vertical gradient through the stops, so the crest catches the light like metal thread
-    const grad = g.createLinearGradient(0, 0, 0, c.height);
-    color.forEach((stop, i) => grad.addColorStop(i / (color.length - 1), stop));
-    g.fillStyle = grad;
-  } else g.fillStyle = color;
-  g.fillRect(0, 0, c.width, c.height);
-  return c;
-}
-
-export async function mountCurtain(hero, { markSrc, wordSrc, fontFamily = "sans-serif", freeze = null, keepFrame = false } = {}) {
+export async function mountCurtain(hero, { freeze = null, keepFrame = false } = {}) {
   const canvas = hero.querySelector("[data-curtain-gl]");
   const replayBtn = hero.querySelector("[data-curtain-replay]");
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -70,12 +48,20 @@ export async function mountCurtain(hero, { markSrc, wordSrc, fontFamily = "sans-
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
+  // decided once at mount: phones and small tablets get a lighter mesh and shadow map
+  const r0 = canvas.getBoundingClientRect();
+  const aspect0 = r0.width / Math.max(1, r0.height);
+  const mobile = window.matchMedia("(pointer: coarse)").matches || Math.min(r0.width, r0.height) < 700;
+  const PLEATS = pleatsFor(aspect0);
+  const COLS = Math.max(140, PLEATS * (mobile ? 22 : 28)), ROWS = mobile ? 64 : 90;
+  const portrait = () => isPortrait(view.w / view.h);
+
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
   camera.position.set(0, 0, 10);
   const view = { w: 1, h: 1 };
   function resize() {
     const r = canvas.getBoundingClientRect();
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2)); // phones: sharp enough, far less to shade
     renderer.setSize(r.width, r.height, false);
     camera.aspect = r.width / r.height;
     camera.updateProjectionMatrix();
@@ -92,7 +78,7 @@ export async function mountCurtain(hero, { markSrc, wordSrc, fontFamily = "sans-
   scene.add(new THREE.HemisphereLight(0xfff0e0, 0x1c160c, 0.42));
   const spot = new THREE.SpotLight(PALETTE.spot, 3.0, 0, 0.75, 0.95, 0);
   spot.castShadow = true;
-  spot.shadow.mapSize.set(2048, 2048); // 2k is plenty for soft fold shadows and starts much faster
+  spot.shadow.mapSize.set(mobile ? 1024 : 2048, mobile ? 1024 : 2048); // soft fold shadows; 1k on phones
   spot.shadow.bias = -0.0008;
   spot.shadow.normalBias = 0.05;
   spot.shadow.radius = 10;
@@ -109,12 +95,6 @@ export async function mountCurtain(hero, { markSrc, wordSrc, fontFamily = "sans-
   const sideR = new THREE.DirectionalLight(0xffb98a, 0.18);
   scene.add(sideL, sideR);
 
-  // the RAYVE crest (horns + wordmark), in gold foil
-  let crest = null;
-  try {
-    const [mark, word] = await Promise.all([loadImg(markSrc), loadImg(wordSrc)]);
-    crest = { mark: tint(mark, GOLD), word: tint(word, GOLD) };
-  } catch { crest = null; }
   if (disposed) { renderer.dispose(); return () => {}; }
 
   function velvetColor(side) {
@@ -127,47 +107,16 @@ export async function mountCurtain(hero, { markSrc, wordSrc, fontFamily = "sans-
     g.fillStyle = PALETTE.base;
     g.fillRect(0, 0, CW, CH);
     const rand = rng(side < 0 ? 7 : 11);
+    // the woven stripes thin out with the pleat count, so a narrow screen doesn't get a barcode
+    const units = Math.round((1024 * PLEATS) / 12);
     g.save();
-    g.scale(CW / 1024, 1);
-    for (let x = 0; x < 1024; x += 2) {
+    g.scale(CW / units, 1);
+    for (let x = 0; x < units; x += 2) {
       const v = Math.sin(x * 0.013) * 0.5 + Math.sin(x * 0.051 + 1.7) * 0.3 + (rand() - 0.5) * 0.4;
       g.fillStyle = v > 0 ? `rgba(${PALETTE.light}, ${0.06 * v})` : `rgba(${PALETTE.dark}, ${-0.08 * v})`;
       g.fillRect(x, 0, 2, CH);
     }
     g.restore();
-    if (crest) {
-      const pxPerUnit = CW / Wp;
-      const originX = side < 0 ? ((view.w * PANEL.half) / Wp) * CW : ((Wp - view.w * PANEL.half) / Wp) * CW;
-      g.setTransform(pxPerUnit, 0, 0, pxPerUnit, originX, CH / 2);
-      const Lw = Math.min(view.w * 0.34, view.h * 0.62);
-      const cy = -view.h * 0.06;
-      const mw = Lw * 0.4, mh = mw * (crest.mark.height / crest.mark.width);
-      const ww = Lw, wh = ww * (crest.word.height / crest.word.width);
-      const gap = Lw * 0.07;
-      const top = cy - (mh + gap + wh) / 2;
-      g.shadowColor = "rgba(4, 4, 1, 0.7)";
-      g.shadowBlur = Lw * 0.012 * pxPerUnit;
-      g.shadowOffsetX = Lw * 0.002 * pxPerUnit;
-      g.shadowOffsetY = Lw * 0.004 * pxPerUnit;
-      g.globalAlpha = 0.94;
-      g.drawImage(crest.mark, -mw / 2, top, mw, mh);
-      g.drawImage(crest.word, -ww / 2, top + mh + gap, ww, wh);
-      const ty = top + mh + gap + wh + Lw * 0.09;
-      g.shadowBlur = Lw * 0.006 * pxPerUnit;
-      g.fillStyle = "#d9bf7f";
-      g.font = `600 ${Lw * 0.036}px ${fontFamily}`;
-      g.textAlign = "center";
-      g.textBaseline = "middle";
-      const tag = "OWN THE ENERGY";
-      const sp = Lw * 0.02;
-      const widths = [...tag].map((ch) => g.measureText(ch).width);
-      const total = widths.reduce((a, w) => a + w, 0) + sp * (tag.length - 1);
-      let x = -total / 2;
-      [...tag].forEach((ch, i) => { g.fillText(ch, x + widths[i] / 2, ty); x += widths[i] + sp; });
-      g.fillRect(-total / 2 - Lw * 0.2, ty - Lw * 0.0012, Lw * 0.14, Lw * 0.0024);
-      g.fillRect(total / 2 + Lw * 0.06, ty - Lw * 0.0012, Lw * 0.14, Lw * 0.0024);
-      g.setTransform(1, 0, 0, 1, 0, 0);
-    }
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace;
     t.anisotropy = renderer.capabilities.getMaxAnisotropy();
@@ -244,6 +193,7 @@ export async function mountCurtain(hero, { markSrc, wordSrc, fontFamily = "sans-
     const p = posA.array, cl = colA.array;
     const Wp = view.w * PANEL.width, Hp = view.h * PANEL.height, outer = side * view.w * PANEL.half;
     const seed = side * 7.3, spacing = Wp / PLEATS;
+    const slideOut = portrait();
     const qEnd = clamp01((T - 0.72) / 0.28);
     const carry = Math.sin(Math.PI * qEnd) * (1 - qEnd);
     for (let i = 0, n = posA.count; i < n; i++) {
@@ -274,6 +224,7 @@ export async function mountCurtain(hero, { markSrc, wordSrc, fontFamily = "sans-
       const head = Math.pow(1 - drop, 4);
       z += Math.sin(2 * Math.PI * (s * PLEATS * 4 + 0.6 * vnoise(s * 31 + seed))) * spacing * 0.05 * head * (1 - calm);
       x += side * Math.pow(drop, 1.6) * Wp * 0.035 * carry;
+      if (slideOut) x += side * Wp * 0.42 * k; // phones: the bunched cloth clears the screen instead of framing it
       if (side < 0) z += 0.003 + 0.03 * k;
       p[i * 3] = x; p[i * 3 + 1] = y; p[i * 3 + 2] = z;
       const valley = 0.5 + 0.5 * (shape * (0.6 + 0.4 * a));
@@ -361,8 +312,21 @@ export async function mountCurtain(hero, { markSrc, wordSrc, fontFamily = "sans-
     autoTimer = setTimeout(open, CLOSE_MS + 400);
   });
 
-  function fit() { resize(); paintPanels(); placeLights(); render(); }
-  const ro = new ResizeObserver(() => fit());
+  // Repaint the velvet only when the size really changes: phones resize the canvas by a few pixels as the address
+  // bar slides in and out, and repainting mid-scroll is what made the opening stutter.
+  let painted = { w: 0, h: 0 }, fitRaf = 0;
+  function fit() {
+    resize();
+    const r = canvas.getBoundingClientRect();
+    if (Math.abs(r.width - painted.w) > 2 || Math.abs(r.height - painted.h) > 80) {
+      paintPanels();
+      painted = { w: r.width, h: r.height };
+    }
+    placeLights();
+    render();
+  }
+  const ro = new ResizeObserver(() => { cancelAnimationFrame(fitRaf); fitRaf = requestAnimationFrame(fit); });
+  cleanups.push(() => cancelAnimationFrame(fitRaf));
   ro.observe(canvas);
   cleanups.push(() => ro.disconnect());
 
