@@ -10,7 +10,12 @@ import PageCurtain from "@/components/motion/PageCurtain";
 import MobileTabBar from "@/components/store/MobileTabBar";
 import RevealImages from "@/components/motion/RevealImages";
 import { Suspense } from "react";
+import { GoogleTagManager } from "@next/third-parties/google";
 import { MOBILE_TABBAR_ENABLED } from "@/lib/constants";
+
+// Google Analytics 4, through the Google tag from analytics.google.com (House of Rayve → RAYVE website stream).
+// Storefront only, not the admin. The ID is public by nature; NEXT_PUBLIC_GOOGLE_TAG_ID can override it.
+const GOOGLE_TAG_ID = process.env.NEXT_PUBLIC_GOOGLE_TAG_ID ?? "GTM-NMCQZ9ZG";
 
 export default async function StoreLayout({ children }) {
   const user = await getCurrentUser();
@@ -29,6 +34,7 @@ export default async function StoreLayout({ children }) {
       <main className="flex-1">{children}</main>
       <Footer />
       {MOBILE_TABBAR_ENABLED && <MobileTabBar />}
+      {GOOGLE_TAG_ID && <GoogleTagManager gtmId={GOOGLE_TAG_ID} />}
     </>
   );
 }
