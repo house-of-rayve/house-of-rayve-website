@@ -17,6 +17,7 @@ const ORG_LD = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "RAYVE",
+  alternateName: ["House of Rayve", "The House of Rayve", "houseofrayve", "RAYVE by House of Rayve", "RAYVE Sunglasses"],
   legalName: BUSINESS.name,
   url: siteUrl,
   logo: `${siteUrl}/brand/favicon.png`,
@@ -28,9 +29,18 @@ const ORG_LD = {
   sameAs: ["https://www.instagram.com/houseofrayve/"],
 };
 
+// The site's name in Google results ("House of Rayve" next to the favicon), and the names people search it by
+const SITE_LD = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "House of Rayve",
+  alternateName: ["RAYVE", "houseofrayve", "houseofrayve.com"],
+  url: `${siteUrl}/`,
+};
+
 export const metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: "RAYVE — Premium Sunglasses in India | Own the Energy", template: "%s · RAYVE" },
+  title: { default: "RAYVE by House of Rayve — Premium Sunglasses in India", template: "%s · RAYVE" },
   description: DESCRIPTION,
   applicationName: "RAYVE",
   icons: {
@@ -40,7 +50,7 @@ export const metadata = {
   // Default share preview (WhatsApp, Instagram, X…); product pages use their own photo
   openGraph: {
     type: "website",
-    siteName: "RAYVE",
+    siteName: "House of Rayve",
     title: "RAYVE — Premium Sunglasses | Own the Energy",
     description: DESCRIPTION,
     images: [{ url: "/images/og-rayve.jpg", width: 1200, height: 630, alt: "RAYVE Nobel, Bravo and Fiero sunglasses" }],
@@ -53,7 +63,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${inter.variable} ${michroma.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_LD) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([ORG_LD, SITE_LD]) }} />
         <ToastProvider>
           <WishlistProvider>
             <CartProvider>{children}</CartProvider>
