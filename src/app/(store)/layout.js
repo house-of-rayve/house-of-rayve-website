@@ -13,9 +13,10 @@ import { Suspense } from "react";
 import { GoogleTagManager } from "@next/third-parties/google";
 import { MOBILE_TABBAR_ENABLED } from "@/lib/constants";
 
-// Google Analytics 4, through the Google tag from analytics.google.com (House of Rayve → RAYVE website stream).
+// Google Tag Manager container "houseofrayve.com" (tagmanager.google.com, House of Rayve account). GA4
+// (G-4Z78KDN6G9), the Meta Pixel and ad conversion tags are all managed inside it, not in this code.
 // Storefront only, not the admin. The ID is public by nature; NEXT_PUBLIC_GOOGLE_TAG_ID can override it.
-const GOOGLE_TAG_ID = process.env.NEXT_PUBLIC_GOOGLE_TAG_ID ?? "GTM-NMCQZ9ZG";
+const GOOGLE_TAG_ID = process.env.NEXT_PUBLIC_GOOGLE_TAG_ID ?? "GTM-PDWZ3KNX";
 
 export default async function StoreLayout({ children }) {
   const user = await getCurrentUser();
