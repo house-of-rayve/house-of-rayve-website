@@ -125,6 +125,24 @@ export default async function HomePage() {
       {/* The brand line, lighting up word by word */}
       <Manifesto />
 
+      {/* Editorial split */}
+      <section className="grid bg-olive-800 text-sand lg:grid-cols-2">
+        <div data-reveal className="group relative aspect-[4/5] overflow-hidden md:aspect-[16/11] lg:aspect-auto lg:min-h-[640px]">
+          <Image src="/images/campaign-arena.webp" alt="A man in a gold-trimmed jacket and RAYVE sunglasses at the bullring" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover object-[50%_35%] transition-transform duration-[1.5s] group-hover:scale-105" />
+        </div>
+        <Reveal className="flex flex-col justify-center px-5 py-20 sm:px-8 md:px-16 lg:px-20 xl:px-24">
+          <p className="eyebrow text-sand/70">A different way of seeing the familiar</p>
+          <h2 className="display-title mt-6 text-3xl lg:text-4xl">Where the familiar takes an unexpected form</h2>
+          <p className="mt-6 max-w-md leading-relaxed text-sand/75">
+            Rayve takes forms, codes and references we already recognise and shifts them through proportion, detail,
+            contrast and attitude. A classic idea, seen through another point of view.
+          </p>
+          <Link href="/about" className="mt-10 self-start border-b border-sand/60 pb-1 text-[11px] uppercase tracking-[0.25em] hover:border-sand">
+            Discover Rayve
+          </Link>
+        </Reveal>
+      </section>
+
       {/* Toro, the RAYVE bull, in a world per frame: lands, breathes, snorts steam; the pill switches looks */}
       {SHOW_TORO_BULL && <ToroHero looks={toroLooks} start="fiero" />}
 
@@ -204,24 +222,6 @@ export default async function HomePage() {
       {/* Signature product in 3D: rotates, folds and changes lens tint as you scroll */}
       {/* Hidden for now — set SHOW_TORO to true to bring it back */}
       {SHOW_TORO && <ToroShowcase product={spotlight} />}
-
-      {/* Editorial split */}
-      <section className="grid bg-olive-800 text-sand lg:grid-cols-2">
-        <div data-reveal className="group relative aspect-[4/5] overflow-hidden md:aspect-[16/11] lg:aspect-auto lg:min-h-[640px]">
-          <Image src="/images/campaign-arena.webp" alt="A man in a gold-trimmed jacket and RAYVE sunglasses at the bullring" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover object-[50%_35%] transition-transform duration-[1.5s] group-hover:scale-105" />
-        </div>
-        <Reveal className="flex flex-col justify-center px-5 py-20 sm:px-8 md:px-16 lg:px-20 xl:px-24">
-          <p className="eyebrow text-sand/70">A different way of seeing the familiar</p>
-          <h2 className="display-title mt-6 text-3xl lg:text-4xl">Where the familiar takes an unexpected form</h2>
-          <p className="mt-6 max-w-md leading-relaxed text-sand/75">
-            Rayve takes forms, codes and references we already recognise and shifts them through proportion, detail,
-            contrast and attitude. A classic idea, seen through another point of view.
-          </p>
-          <Link href="/about" className="mt-10 self-start border-b border-sand/60 pb-1 text-[11px] uppercase tracking-[0.25em] hover:border-sand">
-            Discover Rayve
-          </Link>
-        </Reveal>
-      </section>
 
       {/* Image trail: campaign photos follow the cursor */}
       {SHOW_ENERGY && <section className="bg-olive-950 text-sand">
