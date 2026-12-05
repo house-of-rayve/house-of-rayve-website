@@ -35,10 +35,10 @@ export async function generateMetadata({ params }) {
     `₹${product.price.toLocaleString("en-IN")} with cash on delivery across India.`,
   ].join(" ");
   return {
-    title: `${product.name} ${product.category === "Optical" ? "eyeglasses" : "sunglasses"}`,
+    title: { absolute: `${product.name} — RAYVE ${product.category === "Optical" ? "Eyeglasses" : "Sunglasses"}` },
     description,
     alternates: { canonical: `/product/${product.slug}` },
-    openGraph: { title: `${product.name} · RAYVE`, description, images: product.images.slice(0, 1).map((url) => ({ url, alt: product.name })) },
+    openGraph: { title: `${product.name} — RAYVE Sunglasses`, description, images: product.images.slice(0, 1).map((url) => ({ url, alt: product.name })) },
   };
 }
 

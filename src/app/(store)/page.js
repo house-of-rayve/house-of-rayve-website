@@ -119,7 +119,7 @@ export default async function HomePage() {
   return (
     <>
       {/* Hero: campaign banner (sits under the transparent header) */}
-      <h1 className="sr-only">RAYVE by House of Rayve: premium sunglasses from New Delhi</h1>
+      <h1 className="sr-only">RAYVE Sunglasses by House of Rayve: premium sunglasses from New Delhi</h1>
       <CurtainHero className="-mt-[65px]" />
 
       {/* The brand line, lighting up word by word */}

@@ -10,7 +10,7 @@ const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 const michroma = Michroma({ variable: "--font-michroma", subsets: ["latin"], weight: "400" });
 
 const DESCRIPTION =
-  "RAYVE is a premium sunglasses brand from New Delhi. Shop Fiero, Bravo and Nobel: metal, acetate and rimless frames with UV400 lenses, delivered across India with cash on delivery.";
+  "RAYVE Sunglasses by House of Rayve, a premium sunglasses brand from New Delhi. Shop Fiero, Bravo and Nobel: rimless, acetate and metal frames with UV400 lenses, delivered across India with cash on delivery.";
 
 // Who we are, for search engines and AI assistants (Google's knowledge panel, ChatGPT, Claude…)
 const ORG_LD = {
@@ -40,7 +40,7 @@ const SITE_LD = {
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: "RAYVE by House of Rayve — Premium Sunglasses in India", template: "%s · RAYVE" },
+  title: { default: "RAYVE Sunglasses — Premium Sunglasses in India | House of Rayve", template: "%s · RAYVE" },
   description: DESCRIPTION,
   applicationName: "RAYVE",
   icons: {
@@ -51,7 +51,7 @@ export const metadata = {
   openGraph: {
     type: "website",
     siteName: "House of Rayve",
-    title: "RAYVE — Premium Sunglasses | Own the Energy",
+    title: "RAYVE Sunglasses — Premium Sunglasses in India",
     description: DESCRIPTION,
     images: [{ url: "/images/og-rayve.jpg", width: 1200, height: 630, alt: "RAYVE Nobel, Bravo and Fiero sunglasses" }],
     locale: "en_IN",
