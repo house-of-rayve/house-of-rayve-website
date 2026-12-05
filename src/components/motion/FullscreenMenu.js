@@ -20,14 +20,14 @@ export default function FullscreenMenu({ open, onClose, user }) {
 
   const links = [
     ...(SHOP_NAV_ENABLED ? [{ label: "Shop all", href: "/shop", img: "/images/collection.jpg" }] : []),
-    { label: "Sunglasses", href: "/shop?category=Sunglasses", img: "/images/model-sevilla.jpg" },
+    { label: "Sunglasses", href: "/shop?category=Sunglasses", img: "/images/menu/menu-sunglasses.webp" },
     ...(NEW_ARRIVALS_ENABLED ? [{ label: "New arrivals", href: "/shop?sort=newest", img: "/images/model-arena.jpg" }] : []),
     ...(LOOKBOOK_ENABLED ? [{ label: "Lookbook", href: "/lookbook", img: "/images/campaign-matador.jpg" }] : []),
     ...(TRY_ON_ENABLED ? [{ label: "Try on", href: "/try-on", img: "/images/model-sevilla.jpg" }] : []),
-    { label: "The brand", href: "/about", img: "/images/campaign-matador.jpg" },
-    { label: "Journal", href: "/journal", img: "/images/bullring.jpg" },
-    ...(WISHLIST_ENABLED ? [{ label: "Wishlist", href: "/wishlist", img: "/images/model-toro.jpg" }] : []),
-    user ? { label: "My account", href: "/account", img: "/images/model-ronda.jpg" } : { label: "Sign in", href: "/login", img: "/images/model-ronda.jpg" },
+    { label: "The brand", href: "/about", img: "/images/campaign-arena.webp" },
+    { label: "Journal", href: "/journal", img: "/images/bull-shadow.jpg" },
+    ...(WISHLIST_ENABLED ? [{ label: "Wishlist", href: "/wishlist", img: "/images/menu/menu-wishlist.webp" }] : []),
+    user ? { label: "My account", href: "/account", img: "/images/menu/menu-account.webp" } : { label: "Sign in", href: "/login", img: "/images/menu/menu-account.webp" },
     ...(user?.role === "ADMIN" ? [{ label: "Admin", href: "/admin", img: "/images/cards.jpg" }] : []),
   ];
 

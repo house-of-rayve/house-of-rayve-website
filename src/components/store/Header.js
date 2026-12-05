@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Search, User, ShoppingBag, Menu, X, LayoutDashboard, Heart, ArrowRight, ChevronDown } from "lucide-react";
+import { Search, User, ShoppingBag, X, LayoutDashboard, Heart, ArrowRight, ChevronDown } from "lucide-react";
 import { LogoMark, Wordmark } from "@/components/ui/Logo";
 import { useCart } from "@/components/cart/CartProvider";
 import { useWishlist } from "@/components/wishlist/WishlistProvider";
@@ -220,7 +220,11 @@ export default function Header({ user }) {
         <div className="grid h-16 w-full grid-cols-[1fr_auto_1fr] items-center px-5 sm:px-8 lg:px-10">
           <div className="flex items-center gap-6">
             <button className="group -ml-2 flex h-10 items-center gap-2 px-2" onClick={() => setMenu(true)} aria-label="Open menu" aria-expanded={menu}>
-              <Menu className="size-5" />
+              {/* two-line menu mark: the lower line is shorter and grows to full width on hover */}
+              <span className="flex w-5 flex-col items-start gap-[5px]" aria-hidden="true">
+                <span className="block h-[1.5px] w-5 bg-current" />
+                <span className="block h-[1.5px] w-3 bg-current transition-[width] duration-300 group-hover:w-5" />
+              </span>
               <span className="hidden text-[11px] uppercase tracking-[0.18em] xl:inline">
                 <RollText>Menu</RollText>
               </span>
