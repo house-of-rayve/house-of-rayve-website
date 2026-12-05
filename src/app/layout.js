@@ -26,7 +26,7 @@ const ORG_LD = {
   email: BUSINESS.email,
   telephone: BUSINESS.phone,
   address: { "@type": "PostalAddress", streetAddress: "First Floor, B-156, B Block, Nirman Vihar", addressLocality: "New Delhi", postalCode: "110092", addressRegion: "Delhi", addressCountry: "IN" },
-  sameAs: ["https://www.instagram.com/houseofrayve/"],
+  sameAs: [BUSINESS.instagram],
 };
 
 // The site's name in Google results ("House of Rayve" next to the favicon), and the names people search it by

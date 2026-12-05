@@ -8,6 +8,8 @@ export const BUSINESS = {
   gstin: "07ABAFT6930D1ZC",
   address: ["First Floor, B-156, B Block", "Nirman Vihar", "New Delhi, East Delhi", "Delhi 110092, India"],
   website: "houseofrayve.com",
+  instagram: "https://www.instagram.com/houseofrayve/",
+  instagramHandle: "@houseofrayve",
 };
 
 // Date the policies were last revised (update when the text changes)

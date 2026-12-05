@@ -58,6 +58,22 @@ export default function Footer() {
         <Wordmark className="mt-6 h-[18px] w-[137px] text-sand" />
         <p className="mt-5 font-display text-[10px] uppercase tracking-[0.35em] text-sand/50">Own the energy</p>
 
+        {/* Instagram: a visible link both ways (site ↔ profile) helps Google show the profile with the site */}
+        <a
+          href={BUSINESS.instagram}
+          target="_blank"
+          rel="noopener me"
+          className="group mt-8 inline-flex items-center gap-3 border border-sand/20 px-5 py-2.5 text-sand/80 transition-colors hover:border-olive-500 hover:text-sand"
+          aria-label={`RAYVE on Instagram, ${BUSINESS.instagramHandle}`}
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" className="size-4 text-olive-500" aria-hidden="true">
+            <path d="M12 7.6a4.4 4.4 0 1 0 0 8.8 4.4 4.4 0 0 0 0-8.8Zm0 7.2a2.8 2.8 0 1 1 0-5.6 2.8 2.8 0 0 1 0 5.6Z" />
+            <path d="M16.6 3H7.4A4.4 4.4 0 0 0 3 7.4v9.2A4.4 4.4 0 0 0 7.4 21h9.2a4.4 4.4 0 0 0 4.4-4.4V7.4A4.4 4.4 0 0 0 16.6 3Zm2.8 13.6a2.8 2.8 0 0 1-2.8 2.8H7.4a2.8 2.8 0 0 1-2.8-2.8V7.4a2.8 2.8 0 0 1 2.8-2.8h9.2a2.8 2.8 0 0 1 2.8 2.8v9.2Z" />
+            <circle cx="17.1" cy="6.9" r="1.05" />
+          </svg>
+          <span className="font-display text-[10px] uppercase tracking-[0.3em]">{BUSINESS.instagramHandle}</span>
+        </a>
+
         <nav aria-label="Footer" className="mt-14 flex max-w-3xl flex-wrap justify-center gap-x-9 gap-y-4 text-[13px] text-sand/75">
           {links.map(([label, href]) => (
             <Link key={label} href={href} className="transition-colors hover:text-sand">
