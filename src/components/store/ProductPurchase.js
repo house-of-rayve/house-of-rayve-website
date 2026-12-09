@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import { Truck, Check, Sparkles } from "lucide-react";
 import { useCart } from "@/components/cart/CartProvider";
@@ -19,6 +20,7 @@ const visibleGallery = () => [...document.querySelectorAll("[data-gallery-main]"
 // "2026-10-18" → "Sat, 18 Oct" (dates from the server are calendar days in India)
 const fmt = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
 const PIN_KEY = "rayve-pin";
+const noop = () => () => {};
 
 /** Live delivery date and shipping charge for a PIN code, from our courier partner. */
 function DeliveryCheck({ value }) {
@@ -114,6 +116,7 @@ export default function ProductPurchase({ product, color }) {
   const { add } = useCart();
   const [qty, setQty] = useState(1);
   const [stuck, setStuck] = useState(false);
+  const mounted = useSyncExternalStore(noop, () => true, () => false); // portal only after hydration
   const anchor = useRef(null);
   const soldOut = product.stock <= 0;
   const max = Math.min(product.stock, 10);
@@ -164,8 +167,11 @@ export default function ProductPurchase({ product, color }) {
       )}
       {!WAITLIST_MODE && <DeliveryCheck value={product.price * qty} />}
 
+      {/* Rendered into <body>: inside the sticky product panel it was trapped in that panel's
+          stacking context, so the "You may also like" cards painted over it on desktop. */}
+      {mounted && createPortal(
       <div
-        className={`fixed inset-x-0 bottom-0 z-30 border-t border-line bg-canvas/95 backdrop-blur-md transition-transform duration-300 ${stuck ? "translate-y-0" : "translate-y-full"}`}
+        className={`on-dark fixed inset-x-0 bottom-0 z-30 border-t border-line bg-olive-950 text-sand transition-transform duration-300 ${stuck ? "translate-y-0" : "translate-y-full"}`}
         aria-hidden={!stuck}
       >
         <div className="container-x flex h-[72px] items-center gap-4">
@@ -186,7 +192,8 @@ export default function ProductPurchase({ product, color }) {
             </button>
           )}
         </div>
-      </div>
+      </div>,
+      document.body)}
     </div>
   );
 }
