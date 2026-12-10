@@ -5,6 +5,9 @@ const supabaseHost = process.env.SUPABASE_URL ? new URL(process.env.SUPABASE_URL
 const nextConfig = {
   reactCompiler: true,
   images: {
+    // Serve images as-is instead of through Vercel Image Optimization: the Hobby plan's
+    // monthly optimization quota ran out and every uncached /_next/image returned 402.
+    unoptimized: true,
     remotePatterns: supabaseHost
       ? [{ protocol: "https", hostname: supabaseHost, pathname: "/storage/v1/object/public/**" }]
       : [],
