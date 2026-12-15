@@ -126,18 +126,18 @@ export default async function HomePage() {
       <Manifesto />
 
       {/* Editorial split */}
-      <section className="grid bg-olive-800 text-sand lg:grid-cols-2">
+      <section className="grid bg-white text-ink lg:grid-cols-2">
         <div data-reveal className="group relative aspect-[4/5] overflow-hidden md:aspect-[16/11] lg:aspect-auto lg:min-h-[640px]">
           <Image src="/images/campaign-arena.webp" alt="A man in a gold-trimmed jacket and RAYVE sunglasses at the bullring" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover object-[50%_35%] transition-transform duration-[1.5s] group-hover:scale-105" />
         </div>
         <Reveal className="flex flex-col justify-center px-5 py-20 sm:px-8 md:px-16 lg:px-20 xl:px-24">
-          <p className="eyebrow text-sand/70">A different way of seeing the familiar</p>
+          <p className="eyebrow text-olive-800">A different way of seeing the familiar</p>
           <h2 className="display-title mt-6 text-3xl lg:text-4xl">Where the familiar takes an unexpected form</h2>
-          <p className="mt-6 max-w-md leading-relaxed text-sand/75">
+          <p className="mt-6 max-w-md leading-relaxed text-ink/70">
             Rayve takes forms, codes and references we already recognise and shifts them through proportion, detail,
             contrast and attitude. A classic idea, seen through another point of view.
           </p>
-          <Link href="/about" className="mt-10 self-start border-b border-sand/60 pb-1 text-[11px] uppercase tracking-[0.25em] hover:border-sand">
+          <Link href="/about" className="mt-10 self-start border-b border-ink/40 pb-1 text-[11px] uppercase tracking-[0.25em] hover:border-olive-800 hover:text-olive-800">
             Discover Rayve
           </Link>
         </Reveal>
@@ -150,7 +150,7 @@ export default async function HomePage() {
       <FrameChapters frames={LAUNCH.map((s) => bySlug[s]).filter((p) => p?.images?.length).map(chapter)} />
 
       {/* Campaign: the three frames on three faces (Nobel, Bravo, Fiero) */}
-      <FullBanner src="/images/banners/three-faces.webp" laptopSrc="/images/banners/three-faces-laptop.webp" alt="RAYVE Nobel, Bravo and Fiero worn by three models — shop the collection" cta="Shop the collection" whole />
+      <FullBanner src="/images/banners/three-faces.webp" laptopSrc="/images/banners/three-faces-laptop.webp" mobileSrc="/images/banners/three-faces-mobile.webp" alt="RAYVE Nobel, Bravo and Fiero worn by three models — shop the collection" cta="Shop the collection" whole />
 
       {/* Lookbook: Instagram-style stories of the frames on model */}
       {SHOW_LOOKBOOK && <section className="px-5 pb-6 pt-12 sm:px-8 sm:pt-16 lg:px-12">
