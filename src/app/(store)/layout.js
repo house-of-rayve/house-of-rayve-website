@@ -9,7 +9,7 @@ import PageCurtain from "@/components/motion/PageCurtain";
 import MobileTabBar from "@/components/store/MobileTabBar";
 import RevealImages from "@/components/motion/RevealImages";
 import { Suspense } from "react";
-import { GoogleTagManager } from "@next/third-parties/google";
+import TagManager from "@/components/analytics/TagManager";
 import MetaPixel from "@/components/analytics/MetaPixel";
 import { MOBILE_TABBAR_ENABLED } from "@/lib/constants";
 
@@ -36,7 +36,7 @@ export default function StoreLayout({ children }) {
       <main className="flex-1">{children}</main>
       <Footer />
       {MOBILE_TABBAR_ENABLED && <MobileTabBar />}
-      {GOOGLE_TAG_ID && <GoogleTagManager gtmId={GOOGLE_TAG_ID} />}
+      {GOOGLE_TAG_ID && <TagManager gtmId={GOOGLE_TAG_ID} />}
       {META_PIXEL_ID && (
         <Suspense>
           <MetaPixel pixelId={META_PIXEL_ID} />

@@ -156,6 +156,10 @@
 }
 /* staged entrance once the curtain parts */
 .rv-curtain .rv-up { opacity: 0; transform: translateY(14px); transition: opacity 1.2s ease, transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+/* The headline is the page's largest text, so Google times the page by it. It sits under the closed curtain, so it can be
+   painted from the first frame at 1% (still invisible) instead of 0: the page then counts as shown at once, not when the
+   curtain opens. The fade-in looks the same. */
+.rv-curtain .rv-title.rv-up { opacity: 0.01; }
 .rv-curtain.is-revealed .rv-up { opacity: 1; transform: none; }
 .rv-curtain.is-revealed .rv-d1 { transition-delay: 1.2s; }
 .rv-curtain.is-revealed .rv-d2 { transition-delay: 1.4s; }

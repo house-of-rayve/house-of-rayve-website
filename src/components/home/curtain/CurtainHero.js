@@ -109,7 +109,7 @@ export default function CurtainHero({ className = "" }) {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/images/curtain/arena-v3@2x.webp"
-            srcSet="/images/curtain/arena-v3.webp 1672w, /images/curtain/arena-v3@2x.webp 3344w"
+            srcSet="/images/curtain/arena-v3.webp 1672w, /images/curtain/arena-v3-2560.webp 2560w, /images/curtain/arena-v3@2x.webp 3344w"
             sizes="(max-aspect-ratio: 3/4) 260vh, 100vw"
             alt="Three RAYVE sunglasses displayed in lit stone niches in a bullring arena at sunset"
             fetchPriority="high"

@@ -81,8 +81,9 @@ export default function CartDrawer() {
   return (
     <div className={`fixed inset-0 z-50 ${open ? "" : "pointer-events-none"}`} aria-hidden={!open} inert={!open}>
       <div onClick={close} className={`absolute inset-0 bg-olive-950/40 transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`} />
-      <aside
+      <div
         role="dialog"
+        aria-modal="true"
         aria-label="Shopping bag"
         className={`absolute right-0 top-0 flex h-full w-full max-w-md flex-col bg-canvas shadow-2xl transition-transform duration-300 ease-out ${open ? "translate-x-0" : "translate-x-full"}`}
       >
@@ -164,7 +165,7 @@ export default function CartDrawer() {
             </div>
           </>
         )}
-      </aside>
+      </div>
     </div>
   );
 }
