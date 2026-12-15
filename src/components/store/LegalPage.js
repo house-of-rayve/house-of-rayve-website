@@ -13,14 +13,14 @@ export const LEGAL_PAGES = [
  * Shared layout for the contact and policy pages: title, a side index of all the policy pages,
  * and numbered sections. `sections` = [{ title, body: string | string[] | ReactNode }].
  */
-export default function LegalPage({ eyebrow = "Policies", title, intro, sections, current, children }) {
+export default function LegalPage({ eyebrow = "Policies", title, intro, sections, current, updated = POLICIES_UPDATED, children }) {
   return (
     <div className="container-x pb-24 pt-10 sm:pt-14">
       <header className="max-w-3xl border-b border-line pb-10">
         <p className="eyebrow">{eyebrow}</p>
         <h1 className="display-title mt-4 text-3xl sm:text-5xl">{title}</h1>
         {intro && <p className="mt-5 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">{intro}</p>}
-        {current !== "/contact" && <p className="mt-5 text-[11px] uppercase tracking-[0.2em] text-muted">Last updated · {POLICIES_UPDATED}</p>}
+        {current !== "/contact" && <p className="mt-5 text-[11px] uppercase tracking-[0.2em] text-muted">Last updated · {updated}</p>}
       </header>
 
       <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-12">
@@ -44,7 +44,7 @@ export default function LegalPage({ eyebrow = "Policies", title, intro, sections
         <div className="min-w-0 lg:col-span-8 lg:col-start-5">
           {children}
           {sections?.map((s, i) => (
-            <section key={s.title} className="border-b border-line py-8 first:pt-0">
+            <section key={s.title} id={s.id} className="scroll-mt-28 border-b border-line py-8 first:pt-0">
               <h2 className="flex items-baseline gap-4 font-display text-xs uppercase tracking-[0.22em]">
                 <span className="text-olive-700">{String(i + 1).padStart(2, "0")}</span>
                 {s.title}
