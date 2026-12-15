@@ -10,6 +10,7 @@ import { useCart } from "@/components/cart/CartProvider";
 import { useWishlist } from "@/components/wishlist/WishlistProvider";
 import { formatPrice } from "@/lib/format";
 import RollText from "@/components/motion/RollText";
+import { useSessionUser } from "@/components/account/useSessionUser";
 import ScrambleText from "@/components/motion/ScrambleText";
 import FullscreenMenu from "@/components/motion/FullscreenMenu";
 import SoundToggle from "@/components/motion/SoundToggle";
@@ -171,7 +172,8 @@ function MegaMenu({ onNavigate }) {
   );
 }
 
-export default function Header({ user }) {
+export default function Header() {
+  const user = useSessionUser({ track: true }) ?? null; // checked in the browser, so pages can be cached
   const { count, setOpen, bump } = useCart();
   const { count: wishCount } = useWishlist();
   const pathname = usePathname();

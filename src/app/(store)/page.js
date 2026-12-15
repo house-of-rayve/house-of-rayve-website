@@ -21,7 +21,9 @@ import FrameChapters from "@/components/home/FrameChapters";
 import { PRODUCT_DETAILS } from "@/lib/productDetails";
 import ProductCard from "@/components/store/ProductCard";
 
-export const dynamic = "force-dynamic";
+// Built once and served from Vercel's cache, rebuilt at most every 10 minutes (the same window as the product
+// cache), so new prices and stock still show up on their own
+export const revalidate = 600;
 export const metadata = { alternates: { canonical: "/" } };
 
 // The launch frames, in the order they stand in the arena

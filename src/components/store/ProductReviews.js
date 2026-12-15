@@ -6,6 +6,7 @@ import Link from "next/link";
 import { BadgeCheck, ImagePlus, Star } from "lucide-react";
 import { api } from "@/components/ui/fetcher";
 import { formatDate } from "@/lib/format";
+import { useSessionUser } from "@/components/account/useSessionUser";
 
 function Stars({ value, size = "size-4" }) {
   return (
@@ -82,7 +83,9 @@ function ReviewForm({ productId, onDone }) {
 }
 
 /** Rating summary, approved reviews and the "write a review" form for a product. */
-export default function ProductReviews({ productId, slug, summary, signedIn }) {
+export default function ProductReviews({ productId, slug, summary }) {
+  const user = useSessionUser(); // undefined while checking: show neither button until we know
+  const signedIn = Boolean(user);
   const [writing, setWriting] = useState(false);
   const [sent, setSent] = useState(false);
   const { count, average, reviews } = summary;
@@ -117,7 +120,7 @@ export default function ProductReviews({ productId, slug, summary, signedIn }) {
           )}
           {sent ? (
             <p className="mt-8 bg-olive-500/10 p-4 text-sm text-olive-800">Thank you — your review will appear here once it&apos;s approved.</p>
-          ) : signedIn ? (
+          ) : user === undefined ? null : signedIn ? (
             !writing && (
               <button onClick={() => setWriting(true)} className="btn-outline mt-8">
                 Write a review

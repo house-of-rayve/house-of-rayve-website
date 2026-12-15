@@ -10,6 +10,8 @@ import { normalizePhone } from "@/lib/phone";
 import MagicCheckout from "@/components/store/MagicCheckout";
 
 export const metadata = { title: "Checkout" };
+// Always per visitor (their addresses and points), never served from a cache
+export const dynamic = "force-dynamic";
 
 export default async function CheckoutPage() {
   if (WAITLIST_MODE) redirect("/"); // no buying before launch, only the waitlist

@@ -1,6 +1,5 @@
 import Header from "@/components/store/Header";
 import Footer from "@/components/store/Footer";
-import { getCurrentUser } from "@/lib/auth";
 import SmoothScroll from "@/components/motion/SmoothScroll";
 import IntroLoader from "@/components/motion/IntroLoader";
 import NavProgress from "@/components/motion/NavProgress";
@@ -21,8 +20,7 @@ import { MOBILE_TABBAR_ENABLED } from "@/lib/constants";
 const GOOGLE_TAG_ID = process.env.NEXT_PUBLIC_GOOGLE_TAG_ID ?? "GTM-PDWZ3KNX";
 const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "1810506056709112"; // Meta Events Manager, House of Rayve
 
-export default async function StoreLayout({ children }) {
-  const user = await getCurrentUser();
+export default function StoreLayout({ children }) {
   return (
     <>
       <SmoothScroll />
@@ -34,7 +32,7 @@ export default async function StoreLayout({ children }) {
       <LiquidFilter />
       <PageCurtain />
       <RevealImages />
-      <Header user={user && { name: user.name, role: user.role }} />
+      <Header />
       <main className="flex-1">{children}</main>
       <Footer />
       {MOBILE_TABBAR_ENABLED && <MobileTabBar />}

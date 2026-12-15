@@ -9,7 +9,6 @@ import RecentlyViewed from "@/components/store/RecentlyViewed";
 import SizeGuide from "@/components/store/SizeGuide";
 import ProductReviews from "@/components/store/ProductReviews";
 import { getProductReviews } from "@/lib/reviews";
-import { getCurrentUser } from "@/lib/auth";
 import { siteUrl } from "@/lib/site";
 import LensTintLab from "@/components/motion/LensTintLab";
 import { tintIndexFor } from "@/lib/tints";
@@ -89,7 +88,7 @@ export default async function ProductPage({ params, searchParams }) {
     </div>
   );
 
-  const [reviews, user] = await Promise.all([getProductReviews(product.id), getCurrentUser()]);
+  const reviews = await getProductReviews(product.id);
   const all = await listProducts();
   const related = [
     ...all.filter((p) => p.id !== product.id && p.shape === product.shape),
@@ -332,7 +331,7 @@ export default async function ProductPage({ params, searchParams }) {
       {SHOW_LENS_LAB && product.category === "Sunglasses" && <LensTintLab initialTint={tintIndexFor(product.lensColor)} />}
 
       {/* Reviews: hidden for now, set SHOW_REVIEWS to true to bring them back */}
-      {SHOW_REVIEWS && <ProductReviews productId={product.id} slug={product.slug} summary={reviews} signedIn={Boolean(user)} />}
+      {SHOW_REVIEWS && <ProductReviews productId={product.id} slug={product.slug} summary={reviews} />}
 
       {related.length > 0 && (
         <section className="container-x border-t border-line py-20">
