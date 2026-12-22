@@ -10,6 +10,7 @@ import AddressFields, { EMPTY_ADDRESS } from "@/components/account/AddressFields
 import { api } from "@/components/ui/fetcher";
 import { formatPrice } from "@/lib/format";
 import { isValidPin, shippingFor } from "@/lib/shipping";
+import { COD_ENABLED } from "@/lib/constants";
 
 const fmtDay = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
 
@@ -39,7 +40,7 @@ export default function CheckoutForm({ user, addresses, onlinePayments = false, 
   const [addressId, setAddressId] = useState(defaultAddress?.id ?? "new");
   const [address, setAddress] = useState({ ...EMPTY_ADDRESS, fullName: user.name, phone: user.phone ?? "" });
   const [saveAddress, setSaveAddress] = useState(true);
-  const [payment, setPayment] = useState("COD");
+  const [payment, setPayment] = useState(COD_ENABLED ? "COD" : "ONLINE");
   const [notes, setNotes] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -157,7 +158,7 @@ export default function CheckoutForm({ user, addresses, onlinePayments = false, 
   };
 
   const paymentOptions = [
-    { id: "COD", title: "Cash on delivery", text: "Pay when your order arrives. ₹99 shipping in Delhi NCR, ₹149 elsewhere.", Icon: Banknote },
+    ...(COD_ENABLED ? [{ id: "COD", title: "Cash on delivery", text: "Pay when your order arrives. ₹99 shipping in Delhi NCR, ₹149 elsewhere.", Icon: Banknote }] : []),
     ...(onlinePayments ? [{ id: "ONLINE", title: "Pay online", text: "Free shipping. UPI, cards & netbanking, secured by Razorpay.", Icon: CreditCard }] : []),
   ];
 

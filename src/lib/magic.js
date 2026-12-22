@@ -10,6 +10,7 @@ import { deliveryEstimate, ithinkEnabled } from "@/lib/ithink";
 import { isValidPin, shippingFor } from "@/lib/shipping";
 import { matchState } from "@/lib/india";
 import { normalizePhone } from "@/lib/phone";
+import { COD_ENABLED } from "@/lib/constants";
 
 // Razorpay Magic Checkout: Razorpay's one-click checkout collects the address, discount code and payment (or cash on
 // delivery) in its own window, and calls our endpoints for shipping charges and codes while it's open. Switched on
@@ -99,11 +100,11 @@ export async function shippingOptions({ order_id, addresses = [] }) {
     addresses.map(async (a) => {
       const pin = String(a.zipcode ?? "");
       let serviceable = isValidPin(pin);
-      let cod = serviceable;
+      let cod = serviceable && COD_ENABLED;
       // Ask the courier, but never let a slow answer hold up the checkout window (it gives up after 10s)
       if (serviceable && ithinkEnabled()) {
         const estimate = await Promise.race([deliveryEstimate(pin, value).catch(() => null), new Promise((r) => setTimeout(() => r(null), 6000))]);
-        if (estimate) ({ serviceable, cod } = { serviceable: estimate.serviceable, cod: estimate.serviceable && estimate.cod });
+        if (estimate) ({ serviceable, cod } = { serviceable: estimate.serviceable, cod: COD_ENABLED && estimate.serviceable && estimate.cod });
       }
       const codCharge = shippingFor(pin, { cod: true }) ?? 0;
       return {
@@ -114,7 +115,7 @@ export async function shippingOptions({ order_id, addresses = [] }) {
           {
             id: "standard",
             name: "Free delivery",
-            description: `Free when you pay online · ₹${codCharge} shipping with cash on delivery`,
+            description: cod ? `Free when you pay online · ₹${codCharge} shipping with cash on delivery` : "Free shipping across India",
             serviceable,
             shipping_fee: 0,
             cod,

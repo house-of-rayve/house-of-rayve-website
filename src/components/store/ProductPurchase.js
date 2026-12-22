@@ -11,7 +11,7 @@ import { rememberViewed } from "@/components/wishlist/WishlistProvider";
 import { formatPrice } from "@/lib/format";
 import { pointsFor } from "@/lib/shipping";
 import { api } from "@/components/ui/fetcher";
-import { POINTS_ENABLED, WAITLIST_MODE } from "@/lib/constants";
+import { COD_ENABLED, POINTS_ENABLED, WAITLIST_MODE } from "@/lib/constants";
 import WaitlistButton from "@/components/store/WaitlistButton";
 
 // The gallery that is actually showing (desktop and mobile use different markup)
@@ -100,7 +100,7 @@ function DeliveryCheck({ value }) {
               <strong className="font-medium text-ink">Free delivery</strong> when you pay online
             </span>
           </li>
-          {result.cod && (
+          {COD_ENABLED && result.cod && (
             <li className="flex items-start gap-2">
               <Check className="mt-0.5 size-3.5 shrink-0 text-olive-500" />
               <span>Cash on delivery available · {formatPrice(result.codShipping)} shipping</span>

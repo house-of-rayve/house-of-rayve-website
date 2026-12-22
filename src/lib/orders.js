@@ -7,7 +7,7 @@ import { isPhone } from "@/lib/api";
 import { normalizePhone, PHONE_ERROR } from "@/lib/phone";
 import { checkCoupon } from "@/lib/coupons";
 import { razorpayEnabled } from "@/lib/razorpay";
-import { POINTS_ENABLED } from "@/lib/constants";
+import { COD_ENABLED, POINTS_ENABLED } from "@/lib/constants";
 
 export function newOrderNumber() {
   return `RV-${Date.now().toString().slice(-6)}${randomInt(10, 99)}`;
@@ -94,7 +94,8 @@ export async function createOrder(userId, { items, address, paymentMethod, notes
     // covered by points is paid already
     const coveredByPoints = total === 0;
     const online = !coveredByPoints && paymentMethod === "ONLINE";
-    if (online && !razorpayEnabled()) throw new OrderError("Online payment isn't available right now — please choose cash on delivery.");
+    if (!coveredByPoints && !online && !COD_ENABLED) throw new OrderError("Cash on delivery isn't available. Please pay online.");
+    if (online && !razorpayEnabled()) throw new OrderError(COD_ENABLED ? "Online payment isn't available right now — please choose cash on delivery." : "Online payment isn't available right now. Please try again shortly.");
     const order = await tx.order.create({
       data: {
         orderNumber: newOrderNumber(),

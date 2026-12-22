@@ -4,7 +4,7 @@ import ShopExplorer from "@/components/store/ShopExplorer";
 
 export const metadata = {
   title: { absolute: "Shop RAYVE Sunglasses: Fiero, Bravo and Nobel" },
-  description: "All RAYVE sunglasses in one place: the Fiero rimless, Bravo acetate and Nobel metal frames, each with UV400 lenses. Cash on delivery across India.",
+  description: "All RAYVE sunglasses in one place: the Fiero rimless, Bravo acetate and Nobel metal frames, each with UV400 lenses. Free shipping across India.",
   alternates: { canonical: "/shop" },
 };
 

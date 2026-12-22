@@ -10,6 +10,11 @@ export const LOOKBOOK_ENABLED = false; // the lookbook page and its links
 export const WISHLIST_ENABLED = false; // wishlist hearts, the wishlist page and its links
 // Before launch: every "Add to bag" becomes "Join the waitlist", and the bag and checkout are switched off
 export const WAITLIST_MODE = true;
+// Cash on delivery: false = online payment only. Our checkout hides it and the order API refuses it; Razorpay Magic
+// Checkout is told no address can take COD (also switch COD off in the Razorpay dashboard).
+// Orders placed with COD earlier keep showing as cash on delivery. The site's copy says online only, so update it too
+// if this goes back to true.
+export const COD_ENABLED = false;
 
 export const CATEGORIES = ["Sunglasses"];
 export const SHAPES = ["Rectangle", "Oval", "Round", "Cat-eye", "Square", "Shield", "Aviator"];

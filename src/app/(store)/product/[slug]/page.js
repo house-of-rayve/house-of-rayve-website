@@ -27,11 +27,11 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const product = await getProductBySlug(slug);
   if (!product) return { title: "Product" };
-  // e.g. "Bravo by RAYVE: Bold in form. Distinctive by design. Acetate frame, UV400 lenses. ₹2,499 with cash on delivery across India."
+  // e.g. "Bravo by RAYVE: Bold in form. Distinctive by design. Acetate frame, UV400 lenses. ₹2,499 with free shipping across India."
   const description = [
     `${product.name} by RAYVE${product.tagline ? `: ${product.tagline}` : "."}`,
     product.material ? `${product.material} frame, UV400 lenses.` : "UV400 lenses.",
-    `₹${product.price.toLocaleString("en-IN")} with cash on delivery across India.`,
+    `₹${product.price.toLocaleString("en-IN")} with free shipping across India.`,
   ].join(" ");
   return {
     title: { absolute: `${product.name} — RAYVE ${product.category === "Optical" ? "Eyeglasses" : "Sunglasses"}` },

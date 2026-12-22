@@ -353,8 +353,7 @@ export const POSTS_B = [
       { type: "h2", text: "How to buy RAYVE sunglasses" },
       { type: "p", text: "RAYVE sunglasses are sold online at houseofrayve.com, and we ship across India. Here is how it works:" },
       { type: "ul", items: [
-        "Free shipping when you pay online.",
-        "Cash on delivery is available, with ₹99 shipping in Delhi NCR and ₹149 elsewhere in India.",
+        "Free shipping on every order, paid online by UPI, card or netbanking.",
         "Orders are dispatched within 24 hours, and each product page shows the expected delivery date for your PIN code.",
         "Unworn frames can be returned or exchanged within 7 days of delivery. See our [refund policy](/refund-policy) and [shipping policy](/shipping-policy).",
       ] },
@@ -367,7 +366,7 @@ export const POSTS_B = [
     faq: [
       { q: "Is RAYVE an Indian brand?", a: "Yes. RAYVE is a premium sunglasses brand from New Delhi, India, made by House of Rayve (The House of Rayve LLP)." },
       { q: "What is House of Rayve?", a: "House of Rayve is the New Delhi company behind RAYVE eyewear. Its legal name is The House of Rayve LLP, and its website is houseofrayve.com." },
-      { q: "Where can I buy RAYVE sunglasses?", a: "RAYVE sunglasses are sold online at houseofrayve.com and ship across India, with free shipping on prepaid orders and cash on delivery available." },
+      { q: "Where can I buy RAYVE sunglasses?", a: "RAYVE sunglasses are sold online at houseofrayve.com and ship across India, with free shipping on every order." },
       { q: "Are RAYVE sunglasses UV protected?", a: "Yes. Every RAYVE sunglass lens is UV400 and blocks 100% of UVA and UVB. RAYVE lenses are not polarized." },
       { q: "What does the RAYVE bull logo mean?", a: "The bull stands for control rather than aggression. Its horns represent strength and presence, the connecting line is the bridge of a pair of glasses, and the sculpted cuts form the bull’s face." },
     ],

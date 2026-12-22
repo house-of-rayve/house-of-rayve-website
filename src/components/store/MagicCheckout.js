@@ -8,6 +8,7 @@ import { useCart } from "@/components/cart/CartProvider";
 import OrderSummary from "@/components/cart/OrderSummary";
 import { api } from "@/components/ui/fetcher";
 import { formatPrice } from "@/lib/format";
+import { COD_ENABLED } from "@/lib/constants";
 
 function loadMagicCheckout() {
   if (window.Razorpay) return Promise.resolve(true);
@@ -99,8 +100,9 @@ export default function MagicCheckout({ user }) {
           <p className="mt-3 font-medium">{user.name}</p>
           <p className="text-sm text-muted">{user.email}</p>
           <p className="mt-6 text-sm leading-relaxed text-muted">
-            Next, our secure checkout (powered by Razorpay) asks for your delivery address and how you&apos;d like to pay — UPI,
-            card, netbanking or cash on delivery. Saved addresses are filled in for you. Shipping is free when you pay online; cash on delivery has a ₹99 shipping charge in Delhi NCR and ₹149 elsewhere.
+            {COD_ENABLED
+              ? "Next, our secure checkout (powered by Razorpay) asks for your delivery address and how you'd like to pay: UPI, card, netbanking or cash on delivery. Saved addresses are filled in for you. Shipping is free when you pay online; cash on delivery has a ₹99 shipping charge in Delhi NCR and ₹149 elsewhere."
+              : "Next, our secure checkout (powered by Razorpay) asks for your delivery address and payment: UPI, card or netbanking. Saved addresses are filled in for you, and shipping is free."}
           </p>
         </div>
       </div>

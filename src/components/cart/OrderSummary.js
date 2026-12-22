@@ -4,7 +4,7 @@ import { Sparkles } from "lucide-react";
 import { useCart } from "./CartProvider";
 import { formatPrice } from "@/lib/format";
 import { pointsFor } from "@/lib/shipping";
-import { POINTS_ENABLED } from "@/lib/constants";
+import { COD_ENABLED, POINTS_ENABLED } from "@/lib/constants";
 
 /**
  * `discount`: { code, amount } from an applied discount code; `shipping`: the fee for the chosen PIN code, or null
@@ -42,7 +42,7 @@ export default function OrderSummary({ children, compact = false, discount = nul
         )}
         <div className="flex justify-between gap-4">
           <dt className="text-muted">Shipping</dt>
-          <dd className="text-right">{shipping === null ? <span className="text-muted">Free online · COD ₹99–₹149</span> : shipping === 0 ? "Free" : formatPrice(shipping)}</dd>
+          <dd className="text-right">{shipping === null ? <span className="text-muted">{COD_ENABLED ? "Free online · COD ₹99–₹149" : "Free"}</span> : shipping === 0 ? "Free" : formatPrice(shipping)}</dd>
         </div>
         {pointsUsed > 0 && (
           <div className="flex justify-between text-olive-700">

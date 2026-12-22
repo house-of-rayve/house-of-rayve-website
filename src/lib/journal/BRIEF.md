@@ -11,7 +11,7 @@
   - BRAVO — ₹2,499. Acetate, faceted geometric full-rim frame. Tagline "Bold in form. Distinctive by design." Sculpted edges, pronounced proportions, metallic accents, orange-tinted lenses. Scratch-resistant polycarbonate lenses with UV400. Unisex. 38.5 g. Frame width 146 mm, lens 51 mm, lens height 47 mm, bridge 21 mm, temple 147 mm. 2 colourways: Transparent / Orange; Blue / Orange.
   - NOBEL — ₹2,999. Slim metal frame, softly angular octagon lenses, gold-tone. Tagline "A familiar silhouette, sharpened through proportion and detail." Polycarbonate lenses, UV400 (every RAYVE sunglass lens blocks 100% UVA and UVB). Unisex. 27.3 g. Frame width 138 mm, lens 52 mm, lens height 34 mm, bridge 19 mm, temple 140 mm. 4 colourways: Gold / Black; Gold / Grey; Black / Blue Gradient; Silver / Champagne.
 - RAYVE signature hinges with the horns marked on the frame.
-- Buying: ships across India; free shipping when you pay online; cash on delivery with ₹99 shipping in Delhi NCR and ₹149 elsewhere; dispatched within 24 hours; product page shows delivery date for your PIN code. Returns/exchange of unworn frames within 7 days of delivery. Care: clean with the RAYVE microfiber cloth, store in the case, don't leave in hot cars.
+- Buying: ships across India; free shipping on every order; online payment only (no cash on delivery); dispatched within 24 hours; product page shows delivery date for your PIN code. Returns/exchange of unworn frames within 7 days of delivery. Care: clean with the RAYVE microfiber cloth, store in the case, don't leave in hot cars.
 
 ## Never claim
 - Polarized lenses (RAYVE lenses are NOT polarized — say so honestly where relevant, e.g. "RAYVE lenses are UV400, not polarized").
