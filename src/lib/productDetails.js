@@ -55,6 +55,86 @@ export const PRODUCT_DETAILS = {
     ],
     care: CARE,
   },
+  // Added December 2026 from the pending SKU catalogue. `uvConfirmed: false`: the catalogue gives no UV rating for these
+  // frames, so their pages don't state one. Once the client confirms it, add a "Lens type" line and drop the flag.
+  marbella: {
+    uvConfirmed: false,
+    specs: [
+      ["Frame shape", "Oval (full rim)"],
+      ["Frame material", "PC + CP"],
+      ["Lens material", "Polycarbonate (PC)"],
+      ["Fit", "Unisex"],
+      ["Weight", "32 g"],
+      ["Frame width", "145 mm"],
+      ["Lens width", "53 mm"],
+      ["Lens height", "38 mm"],
+      ["Bridge width", "21 mm"],
+      ["Temple length", "150 mm"],
+    ],
+    care: CARE,
+  },
+  osuna: {
+    uvConfirmed: false,
+    // Bridge left out: the catalogue says 20 mm, the temple print in the photos says 28 mm
+    specs: [
+      ["Frame shape", "Rectangle (chunky full rim)"],
+      ["Frame material", "Polycarbonate (PC)"],
+      ["Lens material", "Polycarbonate (PC)"],
+      ["Fit", "Unisex"],
+      ["Weight", "40 g"],
+      ["Frame width", "143 mm"],
+      ["Lens width", "42 mm"],
+      ["Lens height", "30 mm"],
+      ["Temple length", "138 mm"],
+    ],
+    care: CARE,
+  },
+  rey: {
+    uvConfirmed: false,
+    specs: [
+      ["Frame shape", "Rectangle (full rim)"],
+      ["Frame material", "PC + CP"],
+      ["Lens material", "Polycarbonate (PC)"],
+      ["Fit", "Unisex"],
+      ["Weight", "31.5 g"],
+      ["Frame width", "145 mm"],
+      ["Lens width", "61 mm"],
+      ["Lens height", "43 mm"],
+      ["Bridge width", "21 mm"],
+      ["Temple length", "142 mm"],
+    ],
+    care: CARE,
+  },
+  sevilla: {
+    uvConfirmed: false,
+    // Fit, frame width and lens height are missing from the catalogue
+    specs: [
+      ["Frame shape", "Slim oval (full rim)"],
+      ["Frame material", "Polycarbonate (PC)"],
+      ["Lens material", "Acrylic (AC)"],
+      ["Weight", "21 g"],
+      ["Lens width", "53 mm"],
+      ["Bridge width", "19 mm"],
+      ["Temple length", "145 mm"],
+    ],
+    care: CARE,
+  },
+  valencia: {
+    uvConfirmed: false,
+    specs: [
+      ["Frame shape", "Soft rectangle (full rim)"],
+      ["Frame material", "Polycarbonate (PC)"],
+      ["Lens material", "Polycarbonate (PC)"],
+      ["Fit", "Unisex"],
+      ["Weight", "26 g"],
+      ["Frame width", "144 mm"],
+      ["Lens width", "48 mm"],
+      ["Lens height", "34 mm"],
+      ["Bridge width", "22 mm"],
+      ["Temple length", "143 mm"],
+    ],
+    care: CARE,
+  },
 };
 
 export const CARE_INTRO = "Keep your RAYVE frames looking their best with a little everyday care.";

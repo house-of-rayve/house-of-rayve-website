@@ -38,7 +38,7 @@ const getCatalog = unstable_cache(
     });
     return products.map(serializeProduct);
   },
-  ["catalog-v4"], // bump when the product fields change, so no stale shape is served
+  ["catalog-v5"], // bump when the product fields change, so no stale shape is served
   { tags: [CATALOG_TAG], revalidate: 600 },
 );
 

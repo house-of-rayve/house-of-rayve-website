@@ -1,16 +1,21 @@
+import { PRODUCT_DETAILS } from "@/lib/productDetails";
+
 // Frame measurements (lens width – bridge – temple, in mm) with a simple labelled diagram.
 // Renders nothing until the measurements are filled in for the product in the admin panel.
 export default function SizeGuide({ product }) {
   const { lensWidth: lens, bridgeWidth: bridge, templeLength: temple } = product;
   if (!lens || !bridge || !temple) return null;
-  const total = lens * 2 + bridge + 8; // approx. front width incl. the rims
-  const fit = total < 136 ? "Narrow" : total <= 144 ? "Medium" : "Wide";
+  // Fit from the measured frame width; without one, the fit the spec sheet gives (or none)
+  const spec = (label) => PRODUCT_DETAILS[product.slug]?.specs.find(([k]) => k === label)?.[1];
+  const width = parseInt(spec("Frame width"), 10);
+  const fit = width ? (width < 136 ? "Narrow" : width <= 144 ? "Medium" : "Wide") : spec("Fit");
   return (
     <section className="border-b border-line py-6">
       <div className="flex items-baseline justify-between">
         <h3 className="text-[11px] font-medium uppercase tracking-[0.2em]">Size & fit</h3>
         <p className="text-xs text-muted">
-          {lens}-{bridge}-{temple} · <span className="text-ink">{fit} fit</span>
+          {lens}-{bridge}-{temple}
+          {fit && <> · <span className="text-ink">{fit} fit</span></>}
         </p>
       </div>
       <svg viewBox="0 -14 320 134" overflow="visible" className="mt-5 w-full text-olive-800" role="img" aria-label={`Lens ${lens} mm, bridge ${bridge} mm, temple ${temple} mm`}>

@@ -28,11 +28,12 @@ export async function generateMetadata({ params }) {
   const product = await getProductBySlug(slug);
   if (!product) return { title: "Product" };
   // e.g. "Bravo by RAYVE: Bold in form. Distinctive by design. Acetate frame, UV400 lenses. ₹2,499 with free shipping across India."
+  const lens = PRODUCT_DETAILS[slug]?.uvConfirmed === false ? null : "UV400 lenses.";
   const description = [
     `${product.name} by RAYVE${product.tagline ? `: ${product.tagline}` : "."}`,
-    product.material ? `${product.material} frame, UV400 lenses.` : "UV400 lenses.",
+    [product.material && `${product.material} frame`, lens].filter(Boolean).join(", ").replace(/([^.])$/, "$1."),
     `₹${product.price.toLocaleString("en-IN")} with free shipping across India.`,
-  ].join(" ");
+  ].filter(Boolean).join(" ");
   return {
     title: { absolute: `${product.name} — RAYVE ${product.category === "Optical" ? "Eyeglasses" : "Sunglasses"}` },
     description,
@@ -256,7 +257,7 @@ export default async function ProductPage({ params, searchParams }) {
       ) : (
         <>
       {/* Split screen: the photos full-bleed on the left, a dark olive panel with everything else on the right */}
-      <div className="lg:grid lg:grid-cols-[3fr_2fr]">
+      <div className="lg:grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <div className="min-w-0">
           <div className="px-5 pt-6 sm:px-8 lg:hidden">
             <ProductStage images={pageImages} name={product.name} />
@@ -280,7 +281,10 @@ export default async function ProductPage({ params, searchParams }) {
                 <p className="font-display text-[10px] uppercase tracking-[0.35em] text-olive-400">{product.category}</p>
                 {product.shape && <span className="border border-line px-2 py-0.5 text-[10px] uppercase tracking-[0.15em] text-muted">{product.shape}</span>}
               </div>
-              <h1 className="display-title mt-5 text-5xl text-sand xl:text-7xl">{product.name}</h1>
+              {/* Long names shrink to fit the panel on one line */}
+              <div className="@container mt-5">
+                <h1 style={{ "--fit": `${(90 / product.name.length).toFixed(2)}cqw` }} className="display-title whitespace-nowrap text-[length:min(3rem,var(--fit))] leading-none text-sand xl:text-[length:min(4.5rem,var(--fit))]">{product.name}</h1>
+              </div>
               {product.tagline && <p className="mt-4 text-lg text-sand/70">{product.tagline}</p>}
               <div className="mt-8 flex items-baseline gap-3">
                 <Price price={product.price} comparePrice={product.comparePrice} className="text-2xl font-light" />
